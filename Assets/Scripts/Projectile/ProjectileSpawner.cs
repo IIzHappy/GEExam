@@ -22,8 +22,8 @@ public class ProjectileSpawner : ScriptableObject
     {
         proj.layer = _layer;
         proj.transform.position = _spawn;
+        proj.SetActive(true);
         proj.GetComponent<Projectile>().Activate(_speed);
         Debug.Log(_debugSpawn);
-        proj.SetActive(true);
     }
 }

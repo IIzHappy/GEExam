@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b22dba608cbd01428243302db006269, type: 3}
   m_Name: Wave0
   m_EditorClassIdentifier: 
+  enemy: {fileID: 4883823431368366479, guid: 14cc1f8189fe84c44b93c513235e22a8, type: 3}
+  _rows: 2
+  _columns: 8

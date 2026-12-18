@@ -10,7 +10,7 @@ public class WaveManager : MonoBehaviour
     public int _highScore = 0;
 
     int _wave = 0;
-    List<WaveSpawns> _waves = new List<WaveSpawns>();
+    public List<WaveSpawns> _waves = new List<WaveSpawns>();
 
     public float _moveUpInterval = 5;
     float _moveTimer = 0;
@@ -27,6 +27,10 @@ public class WaveManager : MonoBehaviour
         {
             Destroy(this);
         }
+    }
+    private void Start()
+    {
+        SpawnWave();
     }
 
     private void Update()

@@ -45,6 +45,6 @@ public class Projectile : MonoBehaviour, CanDamage
 
     public void Hit()
     {
-        //Despawn();
+        Despawn();
     }
 }
