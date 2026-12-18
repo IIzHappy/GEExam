@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController instance;
+    public ProjectileSpawner _projSpawner;
     void Awake()
     {
         if (instance == null)
@@ -43,7 +44,7 @@ public class PlayerController : MonoBehaviour
         {
             if (_shootTimer > _shootDelay)
             {
-                ProjectileManager.Instance.SpawnProjectilePlayer();
+                ProjectileManager.Instance.SpawnProjectile(_projSpawner, transform.position);
                 _shootTimer = 0;
             }
         }
