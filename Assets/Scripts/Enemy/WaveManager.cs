@@ -9,6 +9,9 @@ public class WaveManager : MonoBehaviour
     public int _score = 0;
     public int _highScore = 0;
 
+    int _wave = 0;
+    List<WaveSpawns> _waves = new List<WaveSpawns>();
+
     public float _moveUpInterval = 5;
     float _moveTimer = 0;
 
@@ -36,6 +39,22 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    void SpawnWave()
+    {
+        int rows = _waves[_wave]._rows;
+        int columns = _waves[_wave]._columns;
+        GameObject enemy = _waves[_wave].enemy;
+        float posY = transform.position.y;
+        float posX = transform.position.x - columns/2;
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                Instantiate(enemy, new Vector3(posX + j, posY + i, 0), Quaternion.identity);
+            }
+        }
+    }
+
     public void AddEnemy(EnemyController enemy)
     {
         _enemies.Add(enemy);
@@ -50,6 +69,19 @@ public class WaveManager : MonoBehaviour
             _highScore = score;
         }
         UIManager.Instance.UpdateScore();
+        if (_enemies.Count == 0)
+        {
+            if (_wave >= _waves.Count)
+            {
+                UIManager.Instance.WinGame();
+                Time.timeScale = 0;
+            }
+            else
+            {
+                _wave++;
+                SpawnWave();
+            }
+        }
     }
 
     void MoveUp()

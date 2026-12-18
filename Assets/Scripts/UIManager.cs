@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class UIManager : Observer
+public class UIManager : MonoBehaviour
 {
     public static UIManager Instance = null;
 
@@ -42,10 +42,9 @@ public class UIManager : Observer
         _livesText.text = "Lives Remaining: " + PlayerController.instance._lives;
     }
 
-    //Score observer
-    public override void Notify(Subject subject)
+    public void WinGame()
     {
-        
+
     }
 
     public void GameOver()

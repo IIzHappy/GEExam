@@ -54,9 +54,10 @@ public class PlayerController : MonoBehaviour, CanDamage
     {
         _lives--;
         UIManager.Instance.UpdateLives();
-        if (_lives >= 0)
+        if (_lives <= 0)
         {
             Debug.Log("Game Over");
+            UIManager.Instance.GameOver();
         }
     }
 

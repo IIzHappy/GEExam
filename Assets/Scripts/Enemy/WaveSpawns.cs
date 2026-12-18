@@ -1,16 +1,10 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "WaveSpawns", menuName = "New Wave")]
+[System.Serializable]
 public class WaveSpawns : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public GameObject enemy;
+    public int _rows = 1;
+    public int _columns = 1;
 }
