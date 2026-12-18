@@ -70,7 +70,7 @@ public class WaveManager : MonoBehaviour
         _score += score;
         if (_score >= _highScore)
         {
-            _highScore = score;
+            _highScore = _score;
         }
         UIManager.Instance.UpdateScore();
         if (_enemies.Count == 0)

@@ -26,11 +26,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    void Start()
-    {
-        
-    }
-
     public void UpdateScore()
     {
         _scoreText.text = "Score: " + WaveManager.Instance._score;
@@ -44,18 +39,11 @@ public class UIManager : MonoBehaviour
 
     public void WinGame()
     {
-
+        _winText.SetActive(true);
     }
 
     public void GameOver()
     {
-        if (PlayerController.instance._lives > 0)
-        {
-            _winText.SetActive(true);
-        }
-        else
-        {
-            _loseText.SetActive(true);
-        }
+        _loseText.SetActive(true);
     }
 }
