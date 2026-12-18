@@ -1,9 +1,8 @@
 using UnityEngine;
 
-public class Projectile : MonoBehaviour
+public class Projectile : MonoBehaviour, CanDamage
 {
     public bool _inUse = false;
-    public float _speed = 1f;
     public float _lifeSpan = 2;
     float _timer = 0;
 
@@ -24,14 +23,17 @@ public class Projectile : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Despawn();
+        if (collision.gameObject.GetComponent<CanDamage>() != null) {
+            collision.gameObject.GetComponent<CanDamage>().Hit();
+                }
+        Hit();
     }
 
-    private void OnEnable()
+    public void Activate(float speed)
     {
         _timer = 0;
         _inUse = true;
-        _rb.linearVelocityY = _speed;
+        _rb.linearVelocityY = speed;
     }
 
     public void Despawn()
@@ -39,5 +41,10 @@ public class Projectile : MonoBehaviour
         _inUse = false;
         ProjectileManager.Instance.DespawnProjectile(gameObject);
         gameObject.SetActive(false);
+    }
+
+    public void Hit()
+    {
+        //Despawn();
     }
 }

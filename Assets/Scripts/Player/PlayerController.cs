@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, CanDamage
 {
-    public static PlayerController instance;
+    public static PlayerController instance = null;
     public ProjectileSpawner _projSpawner;
     void Awake()
     {
@@ -53,7 +53,7 @@ public class PlayerController : MonoBehaviour
     public void Hit()
     {
         _lives--;
-        //update ui
+        UIManager.Instance.UpdateLives();
         if (_lives >= 0)
         {
             Debug.Log("Game Over");

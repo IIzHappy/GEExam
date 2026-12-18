@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ed2b823f5dca244a97e7d2cecd6e92, type: 3}
   m_Name: EnemyProj
   m_EditorClassIdentifier: 
+  _projectile: {fileID: 2785413277090837166, guid: b020c28d658d4bb40b2396f68a27858a, type: 3}
   _layer: 8
-  _speed: -1
+  _speed: -10
+  _debugSpawn: enemy proj spawned

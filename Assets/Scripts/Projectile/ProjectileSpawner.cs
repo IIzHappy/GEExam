@@ -4,13 +4,17 @@ using UnityEngine;
 [System.Serializable]
 public class ProjectileSpawner : ScriptableObject
 {
-    public static GameObject _projectile;
+    public GameObject _projectile;
     public int _layer = 7;
     public float _speed = 1;
+    public string _debugSpawn = "proj spawned";
     public GameObject SpawnProjectile(Vector3 _spawn)
     {
         GameObject proj = Instantiate(_projectile, Vector3.zero, Quaternion.identity, ProjectileManager.Instance.gameObject.transform);
-        proj.SetActive(false);
+        proj.layer = _layer;
+        proj.transform.position = _spawn;
+        proj.GetComponent<Projectile>().Activate(_speed);
+        Debug.Log(_debugSpawn);
         return proj;
     }
 
@@ -18,7 +22,8 @@ public class ProjectileSpawner : ScriptableObject
     {
         proj.layer = _layer;
         proj.transform.position = _spawn;
-        proj.GetComponent<Projectile>()._speed = _speed;
+        proj.GetComponent<Projectile>().Activate(_speed);
+        Debug.Log(_debugSpawn);
         proj.SetActive(true);
     }
 }

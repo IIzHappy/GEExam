@@ -3,10 +3,11 @@ using UnityEngine;
 
 public class UIManager : Observer
 {
-    public static UIManager Instance;
+    public static UIManager Instance = null;
 
     [SerializeField] GameObject _winText;
     [SerializeField] GameObject _loseText;
+    [SerializeField] TMP_Text _livesText;
     [SerializeField] TMP_Text _scoreText;
     [SerializeField] TMP_Text _highScoreText;
 
@@ -34,6 +35,11 @@ public class UIManager : Observer
     {
         _scoreText.text = "Score: " + WaveManager.Instance._score;
         _highScoreText.text = "High Score: " + WaveManager.Instance._highScore;
+    }
+
+    public void UpdateLives()
+    {
+        _livesText.text = "Lives Remaining: " + PlayerController.instance._lives;
     }
 
     //Score observer

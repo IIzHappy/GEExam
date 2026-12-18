@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ProjectileManager : MonoBehaviour
 {
-    public static ProjectileManager Instance;
+    public static ProjectileManager Instance = null;
 
     List<GameObject> _pool = new List<GameObject>();
     List<GameObject> _available = new List<GameObject>();

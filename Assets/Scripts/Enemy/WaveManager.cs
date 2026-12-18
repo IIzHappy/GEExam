@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WaveManager : MonoBehaviour
@@ -6,6 +8,11 @@ public class WaveManager : MonoBehaviour
 
     public int _score = 0;
     public int _highScore = 0;
+
+    public float _moveUpInterval = 5;
+    float _moveTimer = 0;
+
+    List<EnemyController> _enemies = new List<EnemyController>();
 
     private void Awake()
     {
@@ -19,15 +26,37 @@ public class WaveManager : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Update()
     {
-        
+        _moveTimer += Time.deltaTime;
+        if (_moveTimer > _moveUpInterval)
+        {
+            MoveUp();
+            _moveTimer -= _moveUpInterval;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void AddEnemy(EnemyController enemy)
     {
-        
+        _enemies.Add(enemy);
+    }
+
+    public void EnemyDeath(EnemyController enemy, int score)
+    {
+        _enemies.Remove(enemy);
+        _score += score;
+        if (_score >= _highScore)
+        {
+            _highScore = score;
+        }
+        UIManager.Instance.UpdateScore();
+    }
+
+    void MoveUp()
+    {
+        foreach (EnemyController enemy in _enemies)
+        {
+            enemy.MoveUp();
+        }
     }
 }
