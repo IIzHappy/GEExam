@@ -10,4 +10,7 @@ Projectiles - Spawns projectiles for both enemies and player, attack direction a
 Enemy manager - waves and enemy type are spawned with reference to spawner (only one enemy type but more type can be created for the spawner)
 
 Object pooling:
-Projectiles - both enemy and player projectiles are the same
+Projectiles - both enemy and player projectiles are in the same pool, when reusing, spawners will edit to let either player or enemy use projectile.
+
+Observer:
+Enemy move - Enemies subscride to the enemy manager when spawned and manager calls all enemies to move them every 5 seconds
